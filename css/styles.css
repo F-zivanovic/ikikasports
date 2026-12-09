@@ -215,6 +215,25 @@ ul {
   gap: 38.88px;
 }
 
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 38.88px;
+}
+
+.site-header .socials {
+  gap: 14px;
+}
+
+.site-header .socials a {
+  width: 18px;
+  height: 18px;
+}
+
+.site-header .icon--x { width: 16px; height: 16px; }
+.site-header .icon--instagram { width: 17.5px; height: 17.5px; }
+.site-header .icon--linkedin { width: 17.5px; height: 16.7px; }
+
 .site-nav__link {
   position: relative;
   font-size: 14px;
@@ -639,7 +658,7 @@ ul {
   transition: transform 0.6s ease;
 }
 
-.athlete:hover .athlete__photo img {
+.athlete__photo:hover img {
   transform: scale(1.03);
 }
 
@@ -705,6 +724,7 @@ ul {
 }
 
 .athlete__badge {
+  transition: opacity 0.2s, transform 0.2s;
   display: grid;
   place-items: center;
   width: 78px;
@@ -712,6 +732,10 @@ ul {
   padding: 5px;
   background: var(--ink);
   color: var(--white);
+}
+
+.athlete__badge:hover {
+  transform: translateY(-2px);
 }
 
 .athlete__badge img {
@@ -810,6 +834,10 @@ ul {
   min-height: 60px;
 }
 
+.partner-logos__item img[src*="virtuoos"] {
+  width: 150px;
+}
+
 .partner-logos__item img {
   max-height: 60px;
   width: auto;
@@ -829,18 +857,25 @@ ul {
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 436px 357px 1fr;
-  gap: 60px;
+  grid-template-columns: 1fr auto auto auto;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "logo    .       .       .      "
+    "title   company explore contact"
+    "follow  company explore contact";
+  column-gap: clamp(48px, 8vw, 128px);
 }
 
 .site-footer__logo {
+  grid-area: logo;
   width: 110px;
   height: 50px;
   object-fit: contain;
 }
 
 .site-footer__title {
-  margin-top: 30px;
+  grid-area: title;
+  margin-top: 56px;
   font-size: clamp(52px, 5.7vw, 82px);
   line-height: 0.92;
 }
@@ -849,17 +884,50 @@ ul {
   display: block;
 }
 
-.site-footer .eyebrow {
-  color: var(--lime);
+.site-footer__company { grid-area: company; }
+.site-footer__explore { grid-area: explore; }
+.contact { grid-area: contact; text-align: right; }
+
+.site-footer__company,
+.site-footer__explore,
+.contact {
+  margin-top: 56px;
 }
 
 .site-footer__follow {
-  margin-top: 30px;
+  grid-area: follow;
+  align-self: end;
+  margin-top: 48px;
+}
+
+.site-footer .eyebrow {
+  color: var(--lime);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Same distance between every column heading and its first item */
+.site-footer__list,
+.contact__people,
+.site-footer .socials {
+  margin-top: 22px;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.site-footer__links {
+  gap: 12px;
 }
 
 .site-footer .socials {
   gap: 14px;
-  margin-top: 12px;
 }
 
 .site-footer .socials a {
@@ -872,73 +940,52 @@ ul {
   height: 22px;
 }
 
-.site-footer address {
-  margin-top: 24px;
-  font-style: normal;
-  font-size: 13px;
-  line-height: 23px;
-}
-
-.site-footer__explore {
-  margin-top: 42px;
-}
-
-.site-footer__links {
-  display: flex;
-  flex-direction: column;
-  margin-top: 16px;
-  font-size: 13px;
-  line-height: 32px;
-}
-
-.site-footer__links a,
+.site-footer__list a,
 .contact a {
   transition: color 0.2s;
 }
 
-.site-footer__links a:hover,
+.site-footer__list a:hover,
 .contact a:hover {
   color: var(--lime);
 }
 
-.contact {
-  text-align: right;
+.contact__people {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
-.contact__person {
-  margin-top: 24px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 45px;
-}
-
-.contact__person + .contact__lines {
+.contact__group {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
 }
 
+.contact__person {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1;
+}
+
 .contact__email {
   font-size: 15px;
-  line-height: 24px;
+  line-height: 26px;
 }
 
 .contact__phone {
-  font-size: 14px;
-  line-height: 23px;
+  font-size: 15px;
+  line-height: 26px;
   color: var(--muted-light);
-}
-
-.contact__group + .contact__group {
-  margin-top: 24px;
 }
 
 .site-footer__bottom {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 60px;
+  margin-top: 56px;
   padding-top: 25px;
   border-top: 1px solid var(--ink-2);
   font-size: 11px;
@@ -979,20 +1026,16 @@ ul {
 
 @media (max-width: 1200px) {
   .site-footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "logo    logo    logo"
+      "title   title   follow"
+      "company explore contact";
+    row-gap: 0;
   }
 
-  .contact {
-    grid-column: 1 / -1;
-    text-align: left;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 60px;
-  }
-
-  .contact > .eyebrow { grid-column: 1 / -1; }
-  .contact__person + .contact__lines { align-items: flex-start; }
-  .contact__group + .contact__group { margin-top: 0; }
+  .site-footer__follow { align-self: end; justify-self: end; }
 
   .main-partner {
     grid-template-columns: 240px 1fr;
@@ -1043,6 +1086,17 @@ ul {
   }
 
   .site-nav__link { font-size: 18px; }
+
+  .site-nav__actions {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-self: stretch;
+    margin-top: 10px;
+    padding-top: 22px;
+    border-top: 1px solid #dce1dc;
+  }
+
+  .site-header .socials { gap: 18px; }
 
   .numbers__grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1095,14 +1149,42 @@ ul {
 }
 
 @media (max-width: 640px) {
+  /* Centered layout on phones (athlete cards and the roles list keep their own alignment) */
+  .hero,
+  .numbers,
+  .about,
+  .team .split,
+  .network,
+  .athletes__head,
+  .roster,
+  .partners,
+  .main-partner {
+    text-align: center;
+  }
+
+  .hero__row,
+  .athletes__head,
+  .roster { align-items: center !important; }
+
+  .hero__meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .accent-bar { margin-inline: auto; }
+
+  .main-partner__logo { margin-inline: auto; }
+
+  .partner-logos .eyebrow { text-align: center; }
+
   .hero { padding-block: 44px 40px; }
 
   .hero__row {
     flex-direction: column;
-    align-items: flex-start;
   }
 
   .hero__lead { font-size: 16px; line-height: 26px; }
+  .hero__lead span { display: inline; }
   .hero__media { aspect-ratio: 4 / 3; }
   .hero__place { gap: 10px; font-size: 11px; }
   .hero__place::before { width: 24px; }
@@ -1124,7 +1206,6 @@ ul {
 
   .roster {
     flex-direction: column;
-    align-items: flex-start;
   }
 
   .partners__title { line-height: 1; }
@@ -1133,11 +1214,46 @@ ul {
   .partner-logos { grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
   .partner-logos__item img { max-height: 40px; }
 
-  .site-footer__grid { grid-template-columns: 1fr; gap: 44px; }
-  .contact { grid-template-columns: 1fr; gap: 24px; }
+  .site-footer { text-align: center; }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "logo    logo"
+      "title   title"
+      "explore company"
+      "contact contact"
+      "follow  follow";
+    column-gap: 16px;
+    justify-items: center;
+  }
+
+  .site-footer__title { margin-top: 32px; font-size: 52px; }
+
+  .site-footer__company,
+  .site-footer__explore,
+  .contact,
+  .site-footer__follow { margin-top: 44px; }
+
+  .site-footer__follow { justify-self: center; }
+  .site-footer__list { align-items: center; }
+  .site-footer .socials { justify-content: center; }
+  .contact { text-align: center; }
+
+  .contact__people {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .contact__group { flex: 1 1 0; min-width: 0; align-items: center; }
+  .contact__person { font-size: 26px; }
+  .contact__email { font-size: 13px; }
+  .contact__phone { font-size: 14px; }
 
   .site-footer__bottom {
     flex-direction: column;
+    align-items: center;
     margin-top: 44px;
   }
 }
