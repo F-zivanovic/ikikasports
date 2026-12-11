@@ -24,6 +24,11 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") setNav(false);
     });
+    // Close the full-screen menu if the screen grows to the desktop layout
+    var desktop = window.matchMedia("(min-width: 961px)");
+    var onChange = function (e) { if (e.matches) setNav(false); };
+    if (desktop.addEventListener) desktop.addEventListener("change", onChange);
+    else if (desktop.addListener) desktop.addListener(onChange);
   }
 
   /* ---------- Logo / "Home" links go back to the very top ----------
